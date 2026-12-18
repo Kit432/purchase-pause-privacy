@@ -1,25 +1,20 @@
-const invite = document.getElementById('invite');
 const address = document.getElementById('address');
 const copy = document.getElementById('copy');
 const note = document.getElementById('notice');
 const routes = new Map([['ig','Instagram'],['tt','TikTok'],['yt','YouTube'],['reddit','Reddit'],['quiz','Quiz'],['creator','Creator']]);
 const src = routes.get(new URLSearchParams(location.search).get('from'));
-if (src) {
-  const link = new URL(invite.href);
-  link.searchParams.set('subject', 'PAUSE — Android test (' + src + ')');
-  invite.href = link.href.replaceAll('+','%20');
-}
+if (src) address.href += '%20(' + encodeURIComponent(src) + ')';
 copy.hidden = false;
-copy.addEventListener('click',async () => {
+copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(address.textContent);
-    note.textContent='Address copied. Use PAUSE as the subject.';
+    note.textContent = 'Email address copied.';
   } catch {
-    const range=document.createRange();
+    const range = document.createRange();
     range.selectNodeContents(address);
-    const selection=window.getSelection();
+    const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    note.textContent='Address selected. Use Copy, then open your email app.';
+    note.textContent = 'Address selected. Use Copy, then open your email app.';
   }
 });
